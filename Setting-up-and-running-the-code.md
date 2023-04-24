@@ -64,3 +64,7 @@ cd scripts/
 ```
 
 The output will be saved in a file named `hlt_${dataset}.coffea` depending on the name of the dataset you ran over. This output file will contain all the histograms being saved for the trigger efficiency measurement (i.e. numerator and denominator regions).
+
+### Using large data sets
+
+Documentation to come.
