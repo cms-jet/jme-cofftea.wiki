@@ -43,5 +43,6 @@ cd jme-cofftea/
 python setup.py sdist bdist_wheel
 
 # Install via pip (in editable mode)
-pip install -e jmecofftea
+# Make sure to execute this from the root directory of the project (i.e. /path/to/jme-cofftea)
+pip install -e .
 ```
