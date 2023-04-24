@@ -9,6 +9,9 @@ Instructions for how to setup a virtual environment are all over the internet, o
 If you want to run at either LXPlus or the LPC infrastructure, use these instructions to create and activate a working environment:
 
 ```bash
+# First, get a GRID proxy, necessary to access files on DAS
+voms-proxy-init --voms cms
+
 # Source the underlying Python3 env
 source /cvmfs/sft.cern.ch/lcg/views/LCG_95apython3/x86_64-centos7-gcc8-opt/setup.sh
 
@@ -46,3 +49,18 @@ python setup.py sdist bdist_wheel
 # Make sure to execute this from the root directory of the project (i.e. /path/to/jme-cofftea)
 pip install -e .
 ```
+
+## Running the HLT Processor
+
+### Just over a few files
+
+Check out the `./scripts/run_quick.py` script to see how to quickly run over a few handpicked files, which may be useful for testing:
+
+**Note:** If you're accessing files from DAS (probably), make sure you have a valid GRID proxy, otherwise this will fail. You can check by `voms-proxy-info`.
+
+```bash
+cd scripts/
+./run_quick.py hlt
+```
+
+The output will be saved in a file named `hlt_${dataset}.coffea` depending on the name of the dataset you ran over. This output file will contain all the histograms being saved for the trigger efficiency measurement (i.e. numerator and denominator regions).
