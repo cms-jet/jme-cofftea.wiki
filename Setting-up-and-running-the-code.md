@@ -67,4 +67,18 @@ The output will be saved in a file named `hlt_${dataset}.coffea` depending on th
 
 ### Using large data sets
 
-Documentation to come.
+To run the HLT analyzer over entire datasets (e.g. from DAS), `jexec` command can be used. An example is shown below:
+
+```bash
+jexec hlt submit --dataset 'Muon.*2023.*' --name '2023-05-12_Muon_2023' --filesperjob 2 --asynchronous
+```
+
+Here, we use the `submit` directive to submit jobs to HTCondor. The following arguments are specified:
+
+- `--dataset`: A regular expression matching the names of the datasets to be submitted. Note that the regex should be matching **not** to the full dataset name on DAS, but rather a short name constructed [here](https://github.com/cms-jet/jme-cofftea/blob/main/jmecofftea/execute/dataset_definitions.py#L11).
+- `--name`: Name for the job. The submission files and the output `.coffea` files will be saved under `submission/<name>`.
+- `--filesperjob`: Defines how many files each job should analyze. Note that there is also an `--eventsperjob` option, though for DAS it is recommended to use `--filesperjob` instead because remote file access takes time (to count events per file).
+- `--asynchronous`: Once the job files are all ready, submits them asynchronously (in parallel). Omitting this flag will result in condor jobs being submitted one by one.   
+  
+Once the jobs are submitted, you can use `condor_q` to keep track of the jobs. The output files will be in `submission/<name>`. Under `submission/<name>/files` directory, the user can find the HTCondor job files and log files for each job.
+
