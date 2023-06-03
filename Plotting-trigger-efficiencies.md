@@ -1,5 +1,3 @@
-# Plotting trigger efficiencies
-
 Once the output `coffea` files are merged via `jmerge` (please see [here](https://github.com/cms-jet/jme-cofftea/wiki/Merging-output-coffea-files) for the instructions), trigger efficiencies can be plotted. The plotting scripts are located under `plot/studies/trigger_analysis_run3`.
 
 ## Comparing trigger efficiencies
