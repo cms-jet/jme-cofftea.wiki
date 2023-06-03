@@ -1,3 +1,5 @@
+## File merging
+
 To plot results, the output `coffea` files must be merged into a single accumulator. You can see [here](https://github.com/cms-jet/jme-cofftea/wiki/Setting-up-and-running-the-code#using-large-data-sets) for instructions to use `jexec` to submit jobs and produce `coffea` files.
 
 The merging is done via the `jmerge` executable, as follows:
