@@ -82,3 +82,5 @@ Here, we use the `submit` directive to submit jobs to HTCondor. The following ar
   
 Once the jobs are submitted, you can use `condor_q` to keep track of the jobs. The output files will be in `submission/<name>`. Under `submission/<name>/files` directory, the user can find the HTCondor job files and log files for each job.
 
+Once all the jobs finish, the next step is to merge all the output `coffea` files into a single accumulator. This is explained [here](https://github.com/cms-jet/jme-cofftea/wiki/Merging-output-coffea-files). 
+
