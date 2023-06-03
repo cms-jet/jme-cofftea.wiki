@@ -7,7 +7,7 @@ Once the output `coffea` files are merged via `jmerge` (please see [here](https:
 Using `compare_turnons.py`, trigger efficiencies from different datasets can be compared. You can run it as follows:
 
 ```bash
-./compare_turnons.py /path/to/merged/files -d '<dataset_regex1>' '<dataset_regex2>'  ... -l '<dataset_label1>' '<dataset_label2>' ...
+./compare_turnons.py /path/to/merged/files -d '<dataset_regex1>' '<dataset_regex2>' ... -l '<dataset_label1>' '<dataset_label2>' ...
 ``` 
 The above command will look up the histograms from the accumulator in /path/to/merged/files, and plot efficiencies for Jet500, HT1050 and METNoMu120 triggers for different datasets. Each argument to `-d` specify a regular expression matching a dataset name we want to plot. Each argument to `-l` in turn specifies the label for that dataset. The latter will be used to fill the plot legend.
 
