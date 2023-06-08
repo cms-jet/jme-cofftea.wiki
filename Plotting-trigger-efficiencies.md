@@ -2,7 +2,11 @@ Once the output `coffea` files are merged via `jmerge` (please see [here](https:
 
 ## Comparing trigger efficiencies
 
-Using `compare_turnons.py`, trigger efficiencies from different datasets can be compared. You can run it as follows:
+Using `compare_turnons.py`, trigger efficiencies from different datasets or regions can be compared. 
+
+### Comparing datasets
+
+You can run the Python script as follows to compare efficiencies for different datasets:
 
 ```bash
 ./compare_turnons.py /path/to/merged/files -d '<dataset_regex1>' '<dataset_regex2>' ... -l '<dataset_label1>' '<dataset_label2>' ...
@@ -16,3 +20,28 @@ As an example, if we have an accumulator that has `Muon_2022G` and `Muon_2023C` 
 ```bash
 ./compare_turnons.py /path/to/merged/files -d 'Muon.*2022G' 'Muon.*2023C' -l 'Muon_2022G' 'Muon_2023C'
 ```
+
+### Comparing different regions
+
+You can run the Python script to compare efficiencies on different regions, using the following syntax:
+
+```bash
+./compare_turnons.py /path/to/merged/files -t '<tag #1>' '<tag #2>' ...
+```
+
+A useful application of this is to compare efficiencies on the same dataset but different runs. In `config/hlt.yaml`, one can provide a mapping of region tag to the run range:
+
+```yaml
+ranges: # Run ranges to analyze
+      hltv1.0_noChange: [366400, 366898]
+      hltv1.0_offlineHCALUpdate: [366899, 367660]
+      hltv1.1_offlineHCALUpdate: [367661, 367764]
+      hltv1.1_offlineHCALGains: [367765, 368400]
+```
+
+Given this, you can plot efficiencies for different regions as:
+
+```bash
+./compare_turnons.py /path/to/merged/files -t hltv1.0_noChange hltv1.0_offlineHCALUpdate hltv1.1_offlineHCALUpdate hltv1.1_offlineHCALGains
+```
+ 
