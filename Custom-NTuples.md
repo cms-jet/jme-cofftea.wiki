@@ -4,7 +4,7 @@ Also for any study concerning future deployments one has to modify HLT configura
 To cope with these problems we make custom NTuples with the [JMETriggerAnalysis](https://github.com/cms-jet/JMETriggerAnalysis) framework. And then run the processor on those NTuples. 
 
 Bellow you can find info for:
-- Producing the custom NTuples using MiniAOD/RAW.
+- [Producing the custom NTuples using MiniAOD/RAW](https://github.com/cms-jet/jme-cofftea/wiki/Custom-NTuples#producing-custom-ntuples)
 - Variables description.
 - Processing with Cofftea.
 
