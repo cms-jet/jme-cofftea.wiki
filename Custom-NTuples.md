@@ -41,16 +41,7 @@ python3 jmeTriggerNTuple_cfg.py dumpPython=test_config.py
 ## Running batch jobs
 The above configuration file can be used in a batch system to produce large size samples. The used in this setup are with CRAB or HTC Condor. You can find some instructions for both of them bellow.
 
-# CRAB
-For CRAB you can find some configuration scripts used in the `JMETriggerAnalysis/NTuplizers/test/crab` folder.
-One example of a submission to CRAB:
-```
-crab submit -c crab3_miniAOD.py
-```
-one can change the outputfiles location from options:
-`config.Site.storageSite` for the Site and `config.Data.outLFNDirBase` for the output directory path. 
-
-# HTC Condor
+### HTC Condor
 For HTC Condor there are 2 python scripts that are used, located in `JMETriggerAnalysis/NTuplizers/scripts`.
 * `bdriver.py`: this script creates condor configuration files, each containing a different subset of events, and the corresponding executables (`.sh` scripts) that these use. It can also submit the jobs right after the configuration files creation using the `--submit` option. 
 For the creation of the executables it needs a config file as input, which we produce via the `dumpPython` option mentioned above.
@@ -60,3 +51,13 @@ To run these scripts one can use an executable shell scripts like the ones locat
 ./makeNTuples_run3_miniAOD.sh
 ```
 for the output dir you can change the `OUTPUT_DIR_EOS` inside the script.
+
+### CRAB
+For CRAB you can find some configuration scripts used in the `JMETriggerAnalysis/NTuplizers/test/crab` folder.
+One example of a submission to CRAB:
+```
+crab submit -c crab3_miniAOD.py
+```
+one can change the outputfiles location from options:
+`config.Site.storageSite` for the Site and `config.Data.outLFNDirBase` for the output directory path. 
+
