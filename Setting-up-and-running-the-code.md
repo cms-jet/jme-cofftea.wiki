@@ -1,12 +1,42 @@
 # Setup
 
 ## Python virtual environments
-It is generally a good idea to work in a python virtual environment. The virtual environment provides a completely separate python environment to you in which you can easily install all the packages you need and are at the same time separated from other packages installed on your machine. This way, it is easy to exactly define the environment and prevent misconfiguration.
+It is generally a good idea to work in a python virtual environment. The virtual environment provides a completely separate Python environment to you in which you can easily install all the packages you need and are at the same time separated from other packages installed on your machine. This way, it is easy to exactly define the environment and prevent misconfiguration.
 
 Instructions for how to setup a virtual environment are all over the internet, one example is [here](https://hepdata-lib.readthedocs.io/en/latest/setup.html#sec-setup-virtualenv).
 
-## Setup on LXPlus / LPC
-If you want to run at either LXPlus or the LPC infrastructure, use these instructions to create and activate a working environment:
+## Setup on LXPlus8
+
+If you want to run on CERN LXPlus8 computing cluster, you can use the instructions below to create and activate a working environment. Instructions for LXPlus7 are also provided in the below section.
+
+```bash
+# Create Python3 virtual env for this project
+ENVNAME="jmecoffteaenv"
+python3 -m venv ${ENVNAME}
+
+# Activate & add libraries to PYTHONPATH
+source ${ENVNAME}/bin/activate
+export PYTHONPATH=${PWD}/${ENVNAME}/lib/python3.6/site-packages:$PYTHONPATH
+```
+
+### Package installation
+
+This package can be cloned locally, built and installed via pip. The instructions are as follows:
+
+```bash
+git clone git@github.com:cms-jet/jme-cofftea.git
+
+# Build the project
+cd jme-cofftea/
+python setup.py sdist bdist_wheel
+
+# Install via pip (in editable mode)
+# Make sure to execute this from the root directory of the project (i.e. /path/to/jme-cofftea)
+pip install -e .
+```
+
+## Setup on LXPlus7
+If you want to run on CERN LXPlus7 computing cluster, you can use the instructions below to create and activate a working environment:
 
 ```bash
 # First, get a GRID proxy, necessary to access files on DAS
@@ -34,21 +64,8 @@ source ${ENVNAME}/bin/activate
 export PYTHONPATH=${PWD}/${ENVNAME}/lib/python3.6/site-packages:$PYTHONPATH
 ```
 
-### Package installation
+For installing the required packages, see *Package Installation* section from above.
 
-This package can be cloned locally, built and installed via pip. The instructions are as follows:
-
-```bash
-git clone git@github.com:cms-jet/jme-cofftea.git
-
-# Build the project
-cd jme-cofftea/
-python setup.py sdist bdist_wheel
-
-# Install via pip (in editable mode)
-# Make sure to execute this from the root directory of the project (i.e. /path/to/jme-cofftea)
-pip install -e .
-```
 
 ## Running the HLT Processor
 
