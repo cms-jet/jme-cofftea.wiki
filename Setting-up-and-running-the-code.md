@@ -14,7 +14,7 @@ If you want to run on CERN LXPlus8 computing cluster, you can use the instructio
 ENVNAME="jmecoffteaenv"
 python3 -m venv ${ENVNAME}
 
-# Activate & add libraries to PYTHONPATH
+# Activate the environment & add library search path to PYTHONPATH
 source ${ENVNAME}/bin/activate
 export PYTHONPATH=${PWD}/${ENVNAME}/lib/python3.6/site-packages:$PYTHONPATH
 
@@ -52,7 +52,7 @@ source /cvmfs/sft.cern.ch/lcg/views/LCG_95apython3/x86_64-centos7-gcc8-opt/setup
 ENVNAME="jmecoffteaenv"
 python -m venv ${ENVNAME}
 
-# Activate & add libraries to PYTHONPATH
+# Activate the environment & add library search path to PYTHONPATH
 source ${ENVNAME}/bin/activate
 export PYTHONPATH=${PWD}/${ENVNAME}/lib/python3.6/site-packages:$PYTHONPATH
 ```
