@@ -17,6 +17,9 @@ python3 -m venv ${ENVNAME}
 # Activate & add libraries to PYTHONPATH
 source ${ENVNAME}/bin/activate
 export PYTHONPATH=${PWD}/${ENVNAME}/lib/python3.6/site-packages:$PYTHONPATH
+
+# Get GRID proxy
+voms-proxy-init --voms cms
 ```
 
 ### Package installation
