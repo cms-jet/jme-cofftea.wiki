@@ -77,7 +77,7 @@ You can use `plot_num_and_den.py` to plot numerator and denominator regions for 
  
 where the first argument is the path to the directory containing the merged coffea files via `jmerge`. `-t` option is used to provide a regular expression to match a single trigger or multiple triggers to plot the regions for. `-d` option is used to provide a regular expression for the dataset name.
 
-An example with Muon 2023 dataset, to plot numerator and denominator regions for some single jet triggers as a function of pt:
+An example with Muon 2023 dataset, to plot numerator and denominator regions for some single jet triggers, you can do:
 
 ```bash
 ./plot_num_and_den.py /path/to/merged/coffea/files -t 'HLT_PFJet(\d+).*' -d 'Muon.*2023.*'
