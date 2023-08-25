@@ -79,4 +79,6 @@ where the first argument is the path to the directory containing the merged coff
 
 An example with Muon 2023 dataset, to plot numerator and denominator regions for some single jet triggers as a function of pt:
 
-> ./plot_num_and_den.py /path/to/merged/coffea/files -t 'HLT_PFJet(\d+).*' -d 'Muon.*2023.*'
+```bash
+./plot_num_and_den.py /path/to/merged/coffea/files -t 'HLT_PFJet(\d+).*' -d 'Muon.*2023.*'
+```
