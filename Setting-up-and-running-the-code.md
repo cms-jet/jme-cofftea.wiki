@@ -90,7 +90,7 @@ The output will be saved in a file named `hlt_${dataset}.coffea` depending on th
 To run the HLT analyzer over entire datasets (e.g. from DAS), `jexec` command can be used. An example is shown below:
 
 ```bash
-jexec hlt submit --dataset 'Muon.*2023.*' --name '2023-05-12_Muon_2023' --filesperjob 2 --asynchronous
+jexec hlt --datasrc das submit --dataset 'Muon.*2023.*' --name '2023-05-12_Muon_2023' --filesperjob 2 --asynchronous
 ```
 
 Here, we use the `submit` directive to submit jobs to HTCondor. The following arguments are specified:
@@ -104,3 +104,8 @@ Once the jobs are submitted, you can use `condor_q` to keep track of the jobs. T
 
 Once all the jobs finish, the next step is to merge all the output `coffea` files into a single accumulator. This is explained [here](https://github.com/cms-jet/jme-cofftea/wiki/Merging-output-coffea-files). 
 
+You can also run other types of processors using `jexec`. For example, to run `customNanoProcessor`, you can specify the `customnano` option:
+
+```bash
+jexec customnano submit --dataset 'Muon.*2023.*' --name '2023-05-12_Muon_2023' --filesperjob 2 --asynchronous
+``` 
